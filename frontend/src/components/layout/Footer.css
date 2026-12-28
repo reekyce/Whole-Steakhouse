@@ -1,0 +1,133 @@
+
+.site-footer {
+    background: #171717;
+    color: #d6d0c5;
+    padding: 65px 40px 0;
+}
+
+.footer-main {
+    width: min(1300px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.footer-logo-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #c9a45c;
+    color: #c9a45c;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.footer-logo small {
+    display: block;
+    margin-top: 4px;
+    color: #c9a45c;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.footer-brand p {
+    max-width: 310px;
+    margin-top: 22px;
+    color: #aaa398;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.footer-column h3 {
+    margin: 0 0 8px;
+    color: #c9a45c;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-column a,
+.footer-column p {
+    color: #aaa398;
+    font-size: 13px;
+    line-height: 1.7;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    color: #c9a45c;
+}
+
+.footer-bottom {
+    width: min(1300px, 100%);
+    margin: 0 auto;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: #888176;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    color: #c9a45c;
+}
+
+@media (max-width: 900px) {
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .site-footer {
+        padding: 45px 22px 0;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 18px;
+    }
+
+    .footer-brand,
+    .footer-contact {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        padding: 18px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+    }
+}

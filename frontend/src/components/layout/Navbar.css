@@ -1,0 +1,249 @@
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #171717;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+.navbar {
+    width: min(1400px, 100%);
+    min-height: 82px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    box-sizing: border-box;
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #c9a45c;
+    color: #c9a45c;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.brand-name small {
+    margin-top: 4px;
+    color: #c9a45c;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.navbar-content,
+.navbar-links,
+.navbar-actions {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-content {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 28px;
+}
+
+.navbar-links {
+    gap: 22px;
+}
+
+.navbar-links a,
+.navbar-login,
+.navbar-account-link {
+    color: #e7e2d9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover,
+.navbar-login:hover,
+.navbar-account-link:hover {
+    color: #c9a45c;
+}
+
+.navbar-actions {
+    gap: 18px;
+}
+
+.navbar-book-button {
+    padding: 12px 18px;
+    background: #c9a45c;
+    color: #171717;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.navbar-book-button:hover {
+    background: #dfbd7c;
+}
+
+.navbar-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-signout {
+    padding: 8px 11px;
+    border: 1px solid #65543a;
+    background: transparent;
+    color: #e7e2d9;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.navbar-signout:hover {
+    border-color: #c9a45c;
+    color: #c9a45c;
+}
+
+.navbar-toggle {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 1150px) {
+    .navbar {
+        padding: 0 24px;
+    }
+
+    .navbar-content {
+        gap: 18px;
+    }
+
+    .navbar-links {
+        gap: 14px;
+    }
+
+    .navbar-links a {
+        font-size: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .navbar {
+        min-height: 72px;
+        padding: 0 20px;
+    }
+
+    .navbar-toggle {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(201, 164, 92, 0.5);
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .navbar-toggle span {
+        width: 20px;
+        height: 2px;
+        background: #c9a45c;
+        transition: transform 0.2s ease;
+    }
+
+    .navbar-toggle.active span:first-child {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .navbar-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar-toggle.active span:last-child {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .navbar-content {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        padding: 24px 20px;
+        background: #171717;
+        border-top: 1px solid rgba(201, 164, 92, 0.2);
+        border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+    }
+
+    .navbar-content.open {
+        display: flex;
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .navbar-links a {
+        padding: 13px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+    }
+
+    .navbar-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .navbar-account {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+}
