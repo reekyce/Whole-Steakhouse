@@ -5,34 +5,13 @@ import { useAuth } from "./contexts/AuthContext";
 import Login from "./pages/auth/Login";
 import AuthCallback from "./pages/auth/AuthCallback";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import AdminRoute from "./routes/AdminRoute";
 import MainLayout from "./components/layout/MainLayout";
+import Home from "./pages/public/Home";
 
-function Home() {
-    const { user } = useAuth();
-
-    return (
-        <MainLayout>
-            <section className="layout-placeholder">
-                <span className="section-eyebrow">WELCOME TO WHOLE STEAKHOUSE</span>
-                <h1>Good Food. Great Moments.</h1>
-                <p>
-                    Your new steakhouse experience starts here.
-                    Our website is getting ready.
-                </p>
-
-                {user ? (
-                    <Link to="/account" className="layout-button">
-                        My Account
-                    </Link>
-                ) : (
-                    <Link to="/login" className="layout-button">
-                        Sign In
-                    </Link>
-                )}
-            </section>
-        </MainLayout>
-    );
-}
+import AdminLayout from "./admin/layout/AdminLayout";
+import AdminPage from "./admin/pages/AdminPage";
+import ReservationsPage from "./admin/pages/ReservationsPage";
 
 function Account() {
     const { user, profile } = useAuth();
@@ -74,14 +53,59 @@ export default function App() {
             <Route path="/" element={<Home />} />
 
             <Route path="/login" element={<Login />} />
-
-            <Route
-                path="/auth/callback"
-                element={<AuthCallback />}
-            />
+            <Route path="/auth/callback" element={<AuthCallback />} />
 
             <Route element={<ProtectedRoute />}>
                 <Route path="/account" element={<Account />} />
+            </Route>
+
+            <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route
+                        index
+                        element={
+                            <AdminPage
+                                title="Overview"
+                                description="Your restaurant at a glance."
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="reservations"
+                        element={<ReservationsPage />}
+                    />
+
+                    <Route
+                        path="menu"
+                        element={
+                            <AdminPage
+                                title="Menu"
+                                description="Manage your restaurant dishes and categories."
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="posts"
+                        element={
+                            <AdminPage
+                                title="Website Posts"
+                                description="Manage promotions, news and website content."
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="settings"
+                        element={
+                            <AdminPage
+                                title="Settings"
+                                description="Manage your restaurant information and preferences."
+                            />
+                        }
+                    />
+                </Route>
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

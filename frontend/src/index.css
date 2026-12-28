@@ -1,17 +1,44 @@
 
-:root {
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+
     font-family: Arial, Helvetica, sans-serif;
-    color: #29251f;
-    background: #f5f1e8;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-
     font-optical-sizing: auto;
     font-weight: 400;
+
+    /* Light Theme */
+    --page-bg: #E6CDC5;
+    --surface: #F5E7E1;
+    --surface-secondary: #FFFFFF;
+    --text: #240F07;
+    --text-muted: #715C54;
+    --border: #D5B8AE;
+    --accent: #C94B22;
+    --accent-hover: #A93C19;
+    --shadow-color: rgba(36, 15, 7, 0.08);
 }
 
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Dark Theme */
+    --page-bg: #240F07;
+    --surface: #32190F;
+    --surface-secondary: #3A2117;
+    --text: #E6CDC5;
+    --text-muted: #C0A69D;
+    --border: #56382C;
+    --accent: #C94B22;
+    --accent-hover: #E0643B;
+    --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+/* Global Reset */
 * {
     box-sizing: border-box;
 }
@@ -20,14 +47,21 @@ html {
     min-width: 320px;
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
+    background: var(--page-bg);
 }
 
 body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
 }
 
+/* Global Fonts */
 body,
 button,
 input,
@@ -54,11 +88,30 @@ img {
     display: block;
 }
 
+/* React Root */
 #root {
     min-height: 100vh;
     width: 100%;
+    background: var(--page-bg);
+    color: var(--text);
 }
 
+/* Theme Transition */
+.site-header,
+.site-footer,
+.website-main,
+.website-layout,
+.card,
+.menu-card,
+.account-card,
+.layout-placeholder {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

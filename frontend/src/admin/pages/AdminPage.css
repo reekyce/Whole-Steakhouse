@@ -1,0 +1,86 @@
+
+.admin-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.admin-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.admin-page-eyebrow {
+    color: #B93A1F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.admin-page-heading h1 {
+    margin: 8px 0 5px;
+    color: #17110E;
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(30px, 4vw, 38px);
+    font-weight: 600;
+}
+
+.admin-page-heading p {
+    margin: 0;
+    color: #796B60;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.admin-welcome-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 27px;
+    border: 1px solid #EDE2D8;
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.admin-welcome-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #F8E8DC;
+    color: #B93A1F;
+    font-family: "Zilla Slab", serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.admin-welcome-card h2 {
+    margin: 2px 0 8px;
+    color: #17110E;
+    font-family: "Zilla Slab", serif;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.admin-welcome-card p {
+    max-width: 650px;
+    margin: 0;
+    color: #796B60;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 550px) {
+    .admin-welcome-card {
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .admin-page-heading {
+        margin-bottom: 21px;
+    }
+}
