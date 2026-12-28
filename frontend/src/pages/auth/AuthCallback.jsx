@@ -12,46 +12,53 @@ export default function AuthCallback() {
 
         const handleCallback = async () => {
             try {
-                const { data, error: sessionError } =
+                let { data, error: sessionError } =
                     await supabase.auth.getSession();
 
-                if (sessionError) {
-                    throw sessionError;
+                if (sessionError) throw sessionError;
+
+                if (!data.session) {
+                    const code = new URLSearchParams(
+                        window.location.search
+                    ).get("code");
+
+                    if (!code) {
+                        throw new Error(
+                            "Authentication code was not found."
+                        );
+                    }
+
+                    const { data: exchangeData, error: exchangeError } =
+                        await supabase.auth.exchangeCodeForSession(code);
+
+                    if (exchangeError) throw exchangeError;
+
+                    data = exchangeData;
                 }
 
-                if (data.session?.user) {
-                    navigate("/", { replace: true });
-                    return;
+                if (!data.session?.user) {
+                    throw new Error("Unable to retrieve your account.");
                 }
 
-                const code = new URLSearchParams(
-                    window.location.search
-                ).get("code");
+                // Verify administrator access using Supabase
+                const { data: adminStatus, error: adminError } =
+                    await supabase.rpc("is_admin");
 
-                if (!code) {
-                    throw new Error("Authentication code was not found.");
-                }
-
-                const { error: exchangeError } =
-                    await supabase.auth.exchangeCodeForSession(code);
-
-                if (exchangeError) {
-                    throw exchangeError;
-                }
-
-                if (exchangeError) {
-                    throw exchangeError;
-                }
+                if (adminError) throw adminError;
 
                 if (active) {
-                    navigate("/", { replace: true });
+                    navigate(
+                        adminStatus === true ? "/admin" : "/",
+                        { replace: true }
+                    );
                 }
             } catch (err) {
                 console.error("Authentication callback error:", err);
 
                 if (active) {
                     setError(
-                        err.message || "Google sign-in could not be completed."
+                        err.message ||
+                        "Google sign-in could not be completed."
                     );
                 }
             }
@@ -78,7 +85,7 @@ export default function AuthCallback() {
                     </div>
                 ) : (
                     <p style={{ textAlign: "center" }}>
-                        Completing your Google sign-in...
+                        Checking your account...
                     </p>
                 )}
             </div>
