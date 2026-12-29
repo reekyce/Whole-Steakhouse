@@ -1,36 +1,90 @@
 
 import { useEffect, useState } from "react";
 import { apiRequest } from "../../services/api";
+import { supabase } from "../../services/supabase";
 import "./PopularFood.css";
 
 export default function PopularFood() {
+    console.log("PopularFood component mounted");
+
     const [foods, setFoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
+        let mounted = true;
+
         async function loadPopularFood() {
             try {
-                setLoading(true);
                 setError("");
 
                 const data = await apiRequest("/api/menu");
+
+                if (!mounted) return;
 
                 const featuredDishes = (data.menu || []).filter(
                     (dish) => dish.is_featured
                 );
 
                 setFoods(featuredDishes);
+
+                console.log("Popular Food data refreshed:", {
+                    featuredDishes: featuredDishes.length,
+                });
             } catch (err) {
-                setError(
-                    err.message || "Unable to load popular dishes."
-                );
+                if (mounted) {
+                    console.error("Popular Food loading error:", err);
+                    setError(
+                        err.message || "Unable to load popular dishes."
+                    );
+                }
             } finally {
-                setLoading(false);
+                if (mounted) {
+                    setLoading(false);
+                }
             }
         }
 
         loadPopularFood();
+
+        const channel = supabase
+            .channel("public-popular-food")
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "menu_items",
+                },
+                (payload) => {
+                    console.log("POPULAR FOOD MENU EVENT RECEIVED:", payload);
+                    loadPopularFood();
+                }
+            )
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "categories",
+                },
+                (payload) => {
+                    console.log("POPULAR FOOD CATEGORY EVENT RECEIVED:", payload);
+                    loadPopularFood();
+                }
+            )
+            .subscribe((status, err) => {
+                console.log("PopularFood Realtime status:", status);
+
+                if (err) {
+                    console.error("PopularFood Realtime error:", err);
+                }
+            });
+
+        return () => {
+            mounted = false;
+            supabase.removeChannel(channel);
+        };
     }, []);
 
     if (!loading && !error && foods.length === 0) {
