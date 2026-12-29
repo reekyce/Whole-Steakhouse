@@ -1,8 +1,16 @@
 
+import { Link } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
 import Navbar from "./Navbar";
 import "./Hero.css";
 
 export default function Hero() {
+    const { user } = useAuth();
+
+    const bookingLink = user
+        ? "/#book-table"
+        : "/login?next=%2F%23book-table";
+
     return (
         <section className="hero" id="home">
             <Navbar />
@@ -30,13 +38,13 @@ export default function Hero() {
                         </p>
 
                         <div className="hero-actions">
-                            <a
-                                href="/#book-table"
+                            <Link
+                                to={bookingLink}
                                 className="hero-button hero-button-primary"
                             >
                                 Book a Table
                                 <span aria-hidden="true">↗</span>
-                            </a>
+                            </Link>
 
                             <a
                                 href="/#menu"

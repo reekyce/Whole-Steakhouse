@@ -1,0 +1,167 @@
+
+.booking-section {
+    background: #17110E;
+    color: #FFF8F0;
+    padding: 100px 24px;
+    scroll-margin-top: 90px;
+}
+
+.booking-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.booking-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 15px 0;
+    color: #FFF8F0;
+}
+
+.booking-heading p {
+    color: #D9CCC2;
+    line-height: 1.7;
+}
+
+.booking-form,
+.booking-login-message {
+    background: #241B16;
+    border: 1px solid rgba(255, 248, 240, 0.1);
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.booking-field-full {
+    grid-column: 1 / -1;
+}
+
+.booking-field label {
+    color: #FFF8F0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.booking-field input,
+.booking-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 248, 240, 0.15);
+    border-radius: 8px;
+    background: #17110E;
+    color: #FFF8F0;
+    font: inherit;
+    outline: none;
+}
+
+.booking-field input:focus,
+.booking-field textarea:focus {
+    border-color: #F0B27A;
+}
+
+.booking-field input::placeholder,
+.booking-field textarea::placeholder {
+    color: #9C8D83;
+}
+
+.booking-field input[type="date"],
+.booking-field input[type="time"] {
+    color-scheme: dark;
+}
+
+.booking-field textarea {
+    resize: vertical;
+}
+
+.booking-submit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 28px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #B93A1F;
+    color: #FFF8F0;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.booking-submit-button:hover {
+    background: #D34B2C;
+}
+
+.booking-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.booking-alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.booking-error {
+    background: rgba(185, 58, 31, 0.15);
+    color: #FF9B85;
+}
+
+.booking-success {
+    background: rgba(46, 160, 95, 0.15);
+    color: #8FE0AC;
+}
+
+.booking-login-message {
+    text-align: center;
+}
+
+.booking-login-message p {
+    color: #D9CCC2;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .booking-section {
+        padding: 70px 18px;
+    }
+
+    .booking-form,
+    .booking-login-message {
+        padding: 22px;
+    }
+
+    .booking-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .booking-field-full {
+        grid-column: auto;
+    }
+
+    .booking-submit-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

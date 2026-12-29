@@ -464,3 +464,86 @@
         font-size: 13px;
     }
 }
+
+
+/* Dish Details Modal */
+
+.dish-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.dish-modal {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #4a3830;
+    border-radius: 14px;
+    background: #241B16;
+    color: #FFF8F0;
+}
+
+.dish-modal-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.dish-modal-content {
+    padding: 28px;
+}
+
+.dish-modal-content h2 {
+    margin: 10px 0;
+    color: #FFF8F0;
+}
+
+.dish-modal-content p {
+    color: #D9CCC2;
+    line-height: 1.7;
+}
+
+.dish-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #17110E;
+    color: #FFF8F0;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.menu-food-card[role="button"] {
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .dish-modal-image {
+        height: 220px;
+    }
+
+    .dish-modal-content {
+        padding: 20px;
+    }
+}
+
+.dish-share-message {
+    margin-top: 16px;
+    color: #F0B27A;
+    font-size: 14px;
+}

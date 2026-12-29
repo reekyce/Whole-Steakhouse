@@ -28,8 +28,10 @@ export default function AuthCallback() {
                         );
                     }
 
-                    const { data: exchangeData, error: exchangeError } =
-                        await supabase.auth.exchangeCodeForSession(code);
+                    const {
+                        data: exchangeData,
+                        error: exchangeError,
+                    } = await supabase.auth.exchangeCodeForSession(code);
 
                     if (exchangeError) throw exchangeError;
 
@@ -40,18 +42,37 @@ export default function AuthCallback() {
                     throw new Error("Unable to retrieve your account.");
                 }
 
-                // Verify administrator access using Supabase
+                // Check administrator access.
                 const { data: adminStatus, error: adminError } =
                     await supabase.rpc("is_admin");
 
                 if (adminError) throw adminError;
 
-                if (active) {
-                    navigate(
-                        adminStatus === true ? "/admin" : "/",
-                        { replace: true }
-                    );
+                if (!active) return;
+
+                // Admin always goes to the admin dashboard.
+                if (adminStatus === true) {
+                    navigate("/admin", { replace: true });
+                    return;
                 }
+
+                // Restore the customer's requested destination.
+                const params = new URLSearchParams(
+                    window.location.search
+                );
+
+                const requestedNext = params.get("next") || "/";
+
+                const nextPath =
+                    requestedNext.startsWith("/") &&
+                    !requestedNext.startsWith("//") &&
+                    !requestedNext.startsWith("/\\")
+                        ? requestedNext
+                        : "/";
+
+                // Full navigation ensures the hash section is loaded.
+                window.location.replace(nextPath);
+
             } catch (err) {
                 console.error("Authentication callback error:", err);
 

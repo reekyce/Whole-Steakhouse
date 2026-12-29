@@ -368,3 +368,20 @@
         transition: none;
     }
 }
+
+/* Fix Hero button click interaction */
+.hero-content,
+.hero-actions,
+.hero-button {
+    position: relative;
+    z-index: 30;
+}
+
+.hero-actions {
+    pointer-events: auto;
+}
+
+.hero-button {
+    pointer-events: auto;
+    cursor: pointer;
+}

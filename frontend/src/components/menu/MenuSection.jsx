@@ -9,10 +9,14 @@ export default function MenuSection() {
     const [dishes, setDishes] = useState([]);
     const [activeCategory, setActiveCategory] = useState("all");
     const [searchQuery, setSearchQuery] = useState("");
+    const [selectedDish, setSelectedDish] = useState(null);
+    const [shareMessage, setShareMessage] = useState("");
 
     const [favorites, setFavorites] = useState(() => {
         try {
-            const saved = localStorage.getItem("whole-steakhouse-favorites");
+            const saved = localStorage.getItem(
+                "whole-steakhouse-favorites"
+            );
             const parsed = saved ? JSON.parse(saved) : [];
             return Array.isArray(parsed) ? parsed : [];
         } catch {
@@ -23,7 +27,7 @@ export default function MenuSection() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Load menu and subscribe to Realtime
+    // Load menu and subscribe to Supabase Realtime
     useEffect(() => {
         let mounted = true;
 
@@ -79,7 +83,25 @@ export default function MenuSection() {
         };
     }, []);
 
-    // Save favorites
+    // Open dish details from a shared URL
+    useEffect(() => {
+        if (!dishes.length) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const sharedDishId = params.get("dish");
+
+        if (!sharedDishId) return;
+
+        const dish = dishes.find(
+            (item) => String(item.id) === sharedDishId
+        );
+
+        if (dish) {
+            setSelectedDish(dish);
+        }
+    }, [dishes]);
+
+    // Save favorites automatically
     useEffect(() => {
         try {
             localStorage.setItem(
@@ -101,7 +123,25 @@ export default function MenuSection() {
         }
     }, [categories, activeCategory]);
 
-    // Filter menu
+    // Close popup with Escape
+    useEffect(() => {
+        if (!selectedDish) return;
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setSelectedDish(null);
+                setShareMessage("");
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [selectedDish]);
+
+    // Filter menu by category and search
     const filteredDishes = dishes.filter((dish) => {
         const matchesCategory =
             activeCategory === "all" ||
@@ -122,6 +162,7 @@ export default function MenuSection() {
         favorites.includes(dish.legacy_id ?? dish.id)
     );
 
+    // Toggle favorite
     const toggleFavorite = (dishId) => {
         setFavorites((currentFavorites) =>
             currentFavorites.includes(dishId)
@@ -130,10 +171,12 @@ export default function MenuSection() {
         );
     };
 
-    // Find a favorite in the main menu
+    // Find favorite in main menu
     const findInMenu = (dish) => {
         setActiveCategory("all");
         setSearchQuery("");
+        setSelectedDish(null);
+        setShareMessage("");
 
         window.setTimeout(() => {
             document
@@ -145,8 +188,52 @@ export default function MenuSection() {
         }, 150);
     };
 
+    // Open dish details
+    const openDishDetails = (dish) => {
+        setSelectedDish(dish);
+        setShareMessage("");
+    };
+
+    // Close dish details
+    const closeDishDetails = () => {
+        setSelectedDish(null);
+        setShareMessage("");
+    };
+
+    // Share dish
+    const shareDish = async (dish) => {
+        const shareUrl = new URL(window.location.href);
+        shareUrl.searchParams.set("dish", dish.id);
+
+        const shareData = {
+            title: `${dish.name} | Whole Steakhouse`,
+            text: `Check out ${dish.name} at Whole Steakhouse!`,
+            url: shareUrl.toString(),
+        };
+
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+                setShareMessage("Thanks for sharing!");
+            } else {
+                await navigator.clipboard.writeText(shareUrl.toString());
+                setShareMessage("Dish link copied!");
+            }
+        } catch (err) {
+            if (err.name === "AbortError") return;
+
+            try {
+                await navigator.clipboard.writeText(shareUrl.toString());
+                setShareMessage("Dish link copied!");
+            } catch {
+                setShareMessage("Unable to share this dish.");
+            }
+        }
+    };
+
     return (
         <>
+            {/* Main Menu */}
             <section className="menu-section" id="menu">
                 <div className="menu-section-container">
                     <header className="menu-section-header">
@@ -161,6 +248,7 @@ export default function MenuSection() {
                         </p>
                     </header>
 
+                    {/* Search */}
                     <div className="menu-search-wrapper">
                         <input
                             type="search"
@@ -174,6 +262,7 @@ export default function MenuSection() {
                         />
                     </div>
 
+                    {/* Category Filters */}
                     <div
                         className="menu-category-filters"
                         aria-label="Filter menu by category"
@@ -210,6 +299,7 @@ export default function MenuSection() {
                         ))}
                     </div>
 
+                    {/* Menu Content */}
                     {loading ? (
                         <p className="menu-empty-message" role="status">
                             Loading menu...
@@ -232,6 +322,26 @@ export default function MenuSection() {
                                         className="menu-food-card"
                                         id={`menu-dish-${dish.id}`}
                                         key={dish.id}
+                                        onClick={() =>
+                                            openDishDetails(dish)
+                                        }
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={(event) => {
+                                            if (
+                                                event.target.closest("button")
+                                            ) {
+                                                return;
+                                            }
+
+                                            if (
+                                                event.key === "Enter" ||
+                                                event.key === " "
+                                            ) {
+                                                event.preventDefault();
+                                                openDishDetails(dish);
+                                            }
+                                        }}
                                     >
                                         <div className="menu-food-image">
                                             {dish.image_url && (
@@ -249,9 +359,10 @@ export default function MenuSection() {
                                                         ? "is-favorite"
                                                         : ""
                                                 }`}
-                                                onClick={() =>
-                                                    toggleFavorite(favoriteId)
-                                                }
+                                                onClick={(event) => {
+                                                    event.stopPropagation();
+                                                    toggleFavorite(favoriteId);
+                                                }}
                                                 aria-label={
                                                     isFavorite
                                                         ? `Remove ${dish.name} from favorites`
@@ -294,31 +405,31 @@ export default function MenuSection() {
                 </div>
             </section>
 
-            {/* Favorites section */}
+            {/* Floating Favorites Button */}
+            <button
+                type="button"
+                className="floating-favorites-button"
+                onClick={() =>
+                    document.getElementById("favorites")?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                    })
+                }
+                aria-label={`View ${favoriteDishes.length} favorite dishes`}
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+
+                <span>Favorites</span>
+
+                <span className="floating-favorites-count">
+                    {favoriteDishes.length}
+                </span>
+            </button>
+
+            {/* Favorites Section */}
             <section className="favorites-section" id="favorites">
-                {/* Floating Favorites Button */}
-                <button
-                    type="button"
-                    className="floating-favorites-button"
-                    onClick={() =>
-                        document.getElementById("favorites")?.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                        })
-                    }
-                    aria-label={`View ${favoriteDishes.length} favorite dishes`}
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-                    </svg>
-
-                    <span>Favorites</span>
-
-                    <span className="floating-favorites-count">
-                        {favoriteDishes.length}
-                    </span>
-                </button>
-                
                 <div className="menu-section-container">
                     <header className="menu-section-header">
                         <span className="menu-section-eyebrow">
@@ -402,6 +513,89 @@ export default function MenuSection() {
                     )}
                 </div>
             </section>
+
+            {/* Dish Details Modal */}
+            {selectedDish && (
+                <div
+                    className="dish-modal-overlay"
+                    onClick={closeDishDetails}
+                >
+                    <div
+                        className="dish-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="dish-modal-title"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            className="dish-modal-close"
+                            onClick={closeDishDetails}
+                            aria-label="Close dish details"
+                        >
+                            &times;
+                        </button>
+
+                        {selectedDish.image_url && (
+                            <img
+                                src={selectedDish.image_url}
+                                alt={selectedDish.name}
+                                className="dish-modal-image"
+                            />
+                        )}
+
+                        <div className="dish-modal-content">
+                            <span className="menu-food-category">
+                                {selectedDish.category?.name || "Menu"}
+                            </span>
+
+                            <h2 id="dish-modal-title">
+                                {selectedDish.name}
+                            </h2>
+
+                            <p>
+                                {selectedDish.description ||
+                                    "No description available."}
+                            </p>
+
+                            <button
+                                type="button"
+                                className="favorites-find-button"
+                                onClick={() =>
+                                    toggleFavorite(
+                                        selectedDish.legacy_id ??
+                                        selectedDish.id
+                                    )
+                                }
+                            >
+                                {favorites.includes(
+                                    selectedDish.legacy_id ?? selectedDish.id
+                                )
+                                    ? "Remove from Favorites"
+                                    : "Add to Favorites"}
+                            </button>
+
+                            {/* Share Dish */}
+                            <button
+                                type="button"
+                                className="favorites-find-button"
+                                onClick={() => shareDish(selectedDish)}
+                            >
+                                Share Dish
+                            </button>
+
+                            {shareMessage && (
+                                <p
+                                    className="dish-share-message"
+                                    role="status"
+                                >
+                                    {shareMessage}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </>
     );
 }
