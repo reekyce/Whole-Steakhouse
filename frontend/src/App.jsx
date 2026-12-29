@@ -12,6 +12,8 @@ import Home from "./pages/public/Home";
 import AdminLayout from "./admin/layout/AdminLayout";
 import AdminPage from "./admin/pages/AdminPage";
 import ReservationsPage from "./admin/pages/ReservationsPage";
+import CategoriesPage from "./admin/pages/CategoriesPage";
+import MenuPage from "./admin/pages/MenuPage";
 
 function Account() {
     const { user, profile } = useAuth();
@@ -78,12 +80,12 @@ export default function App() {
 
                     <Route
                         path="menu"
-                        element={
-                            <AdminPage
-                                title="Menu"
-                                description="Manage your restaurant dishes and categories."
-                            />
-                        }
+                        element={<MenuPage />}
+                    />
+
+                    <Route
+                        path="categories"
+                        element={<CategoriesPage />}
                     />
 
                     <Route

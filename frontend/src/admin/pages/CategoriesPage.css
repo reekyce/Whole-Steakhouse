@@ -1,0 +1,227 @@
+
+.categories-page {
+    width: 100%;
+}
+
+.categories-page .admin-page-heading {
+    gap: 16px;
+}
+
+.category-refresh-button,
+.category-submit-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #B93A1F;
+    color: #FFF8F0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-refresh-button:disabled,
+.category-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.category-form-card,
+.category-table-card {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #EAE5E1;
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.category-card-heading,
+.category-table-heading {
+    margin-bottom: 22px;
+}
+
+.category-card-heading h2,
+.category-table-heading h2 {
+    margin: 0 0 6px;
+    color: #17110E;
+    font-size: 20px;
+}
+
+.category-card-heading p,
+.category-table-heading p {
+    margin: 0;
+    color: #77716C;
+    font-size: 14px;
+}
+
+.category-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.category-form-field label {
+    color: #302923;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-form-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #E5DED8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #302923;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.category-form-field input:focus {
+    border-color: #B93A1F;
+    box-shadow: 0 0 0 3px rgba(185, 58, 31, 0.1);
+}
+
+.category-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.category-cancel-button {
+    padding: 10px 18px;
+    border: 1px solid #E5DED8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #51463E;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.category-count {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #FFF0E8;
+    color: #B93A1F;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.category-table th,
+.category-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #EEE9E5;
+    text-align: left;
+    font-size: 14px;
+}
+
+.category-table th {
+    background: #FAF8F6;
+    color: #77716C;
+    font-weight: 600;
+}
+
+.category-table td {
+    color: #302923;
+}
+
+.category-name {
+    font-weight: 700;
+}
+
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-edit-button,
+.category-delete-button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-edit-button {
+    background: #FFF0E8;
+    color: #B93A1F;
+}
+
+.category-delete-button {
+    background: #FCE8E6;
+    color: #B3261E;
+}
+
+.category-state {
+    padding: 40px 20px;
+    color: #77716C;
+    text-align: center;
+}
+
+.category-error {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #FCE8E6;
+    color: #B3261E;
+}
+
+@media (max-width: 768px) {
+    .category-form-card,
+    .category-table-card {
+        padding: 16px;
+    }
+
+    .category-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .categories-page .admin-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .category-form-actions button {
+        width: 100%;
+    }
+}
