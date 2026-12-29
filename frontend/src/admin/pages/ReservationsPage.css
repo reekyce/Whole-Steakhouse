@@ -149,3 +149,111 @@
         flex-direction: column;
     }
 }
+
+
+/* Reservation filters */
+.reservation-filters {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.5fr) repeat(2, minmax(150px, 1fr)) auto;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.reservation-filter-input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #E5DED8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #302923;
+    font-size: 14px;
+    outline: none;
+}
+
+.reservation-filter-input:focus {
+    border-color: #B93A1F;
+    box-shadow: 0 0 0 3px rgba(185, 58, 31, 0.1);
+}
+
+.reservation-clear-button {
+    padding: 10px 14px;
+    border: 1px solid #E5DED8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #51463E;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reservation-clear-button:hover {
+    background: #F8F4F0;
+}
+
+@media (max-width: 900px) {
+    .reservation-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .reservation-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Reservation action buttons */
+.reservation-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 150px;
+}
+
+.reservation-action-button {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.reservation-action-button:hover {
+    opacity: 0.85;
+}
+
+.reservation-action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-confirm {
+    background: #E4F5E9;
+    color: #237A42;
+}
+
+.action-seat {
+    background: #E7EEFF;
+    color: #3456A1;
+}
+
+.action-complete {
+    background: #E8E8E8;
+    color: #444444;
+}
+
+.action-cancel {
+    background: #FCE8E6;
+    color: #B3261E;
+}
+
+.reservation-updating {
+    color: #77716C;
+    font-size: 12px;
+}

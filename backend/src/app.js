@@ -2,7 +2,10 @@
 const express = require("express");
 const cors = require("cors");
 const supabase = require("./config/supabase");
+
 const reservationRoutes = require("./routes/reservations");
+const categoryRoutes = require("./routes/categories");
+const menuRoutes = require("./routes/menu");
 
 const app = express();
 
@@ -18,6 +21,10 @@ app.use(express.urlencoded({ extended: true }));
 
 // Reservation routes
 app.use("/api/reservations", reservationRoutes);
+// Category routes
+app.use("/api/categories", categoryRoutes);
+// Menu routes
+app.use("/api/menu", menuRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

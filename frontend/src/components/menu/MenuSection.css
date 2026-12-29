@@ -345,3 +345,205 @@
         transition: none;
     }
 }
+
+
+.menu-search-wrapper {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 28px;
+}
+
+.menu-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #4a3830;
+    border-radius: 8px;
+    background: #241B16;
+    color: #FFF8F0;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.menu-search-input::placeholder {
+    color: #D9CCC2;
+    opacity: 0.7;
+}
+
+.menu-search-input:focus {
+    border-color: #F0B27A;
+}
+
+
+/* Favorites section */
+
+.favorites-section {
+    padding: 80px 0;
+    background: #17110E;
+}
+
+.favorites-find-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 10px 18px;
+    border: 1px solid #B93A1F;
+    border-radius: 6px;
+    background: transparent;
+    color: #FFF8F0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.favorites-find-button:hover {
+    background: #B93A1F;
+    color: #FFF8F0;
+}
+
+.menu-food-card[id^="menu-dish-"] {
+    scroll-margin-top: 100px;
+}
+
+
+/* Floating Favorites Button */
+
+.floating-favorites-button {
+    position: fixed;
+    right: 24px;
+    bottom: 28px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border: 1px solid #F0B27A;
+    border-radius: 50px;
+    background: #B93A1F;
+    color: #FFF8F0;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.floating-favorites-button:hover {
+    background: #D04A2B;
+    transform: translateY(-3px);
+}
+
+.floating-favorites-button svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+.floating-favorites-count {
+    min-width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #FFF8F0;
+    color: #B93A1F;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    .floating-favorites-button {
+        right: 16px;
+        bottom: 18px;
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* Dish Details Modal */
+
+.dish-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.dish-modal {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #4a3830;
+    border-radius: 14px;
+    background: #241B16;
+    color: #FFF8F0;
+}
+
+.dish-modal-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.dish-modal-content {
+    padding: 28px;
+}
+
+.dish-modal-content h2 {
+    margin: 10px 0;
+    color: #FFF8F0;
+}
+
+.dish-modal-content p {
+    color: #D9CCC2;
+    line-height: 1.7;
+}
+
+.dish-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #17110E;
+    color: #FFF8F0;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.menu-food-card[role="button"] {
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .dish-modal-image {
+        height: 220px;
+    }
+
+    .dish-modal-content {
+        padding: 20px;
+    }
+}
+
+.dish-share-message {
+    margin-top: 16px;
+    color: #F0B27A;
+    font-size: 14px;
+}

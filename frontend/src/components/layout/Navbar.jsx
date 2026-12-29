@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { href, Link, NavLink } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import "./Navbar.css";
 
@@ -8,6 +8,7 @@ const navLinks = [
     { label: "Home", href: "/" },
     { label: "Menu", href: "/#menu" },
     { label: "Buffet Prices", href: "/#buffet-prices" },
+    { label: "Promotion", href: "/#promotions"},
     { label: "Events", href: "/#events" },
     { label: "Catering", href: "/#catering" },
     { label: "Gallery", href: "/#gallery" },

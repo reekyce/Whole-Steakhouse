@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "../../services/supabase";
 import "./Login.css";
 
@@ -7,15 +8,35 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
+    const location = useLocation();
+
+    const params = new URLSearchParams(location.search);
+    const requestedNext = params.get("next") || "/";
+
+    // Allow only internal application paths.
+    const nextPath =
+        requestedNext.startsWith("/") &&
+        !requestedNext.startsWith("//") &&
+        !requestedNext.startsWith("/\\")
+            ? requestedNext
+            : "/";
+
     const handleGoogleLogin = async () => {
         try {
             setLoading(true);
             setError("");
 
+            const callbackUrl = new URL(
+                "/auth/callback",
+                window.location.origin
+            );
+
+            callbackUrl.searchParams.set("next", nextPath);
+
             const { error } = await supabase.auth.signInWithOAuth({
                 provider: "google",
                 options: {
-                    redirectTo: `${window.location.origin}/auth/callback`,
+                    redirectTo: callbackUrl.toString(),
                     queryParams: {
                         access_type: "offline",
                         prompt: "select_account",

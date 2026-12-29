@@ -7,6 +7,7 @@ import "./AdminLayout.css";
 const navigation = [
     { label: "Overview", path: "/admin", icon: "▦", end: true },
     { label: "Reservations", path: "/admin/reservations", icon: "▤" },
+        { label: "Categories", path: "/admin/categories", icon: "#" },
     { label: "Menu", path: "/admin/menu", icon: "♨" },
     { label: "Website Posts", path: "/admin/posts", icon: "▧" },
     { label: "Settings", path: "/admin/settings", icon: "⚙" },
